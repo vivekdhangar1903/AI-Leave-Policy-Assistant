@@ -1,0 +1,30 @@
+# Modelfile — Leave Policy Assistant (optional custom model)
+#
+# This bakes a strict system prompt directly into the Ollama model.
+# The LangChain RAG chain also applies its own system prompt at runtime,
+# so this Modelfile is OPTIONAL — it adds a second layer of safety.
+#
+# Usage:
+#   ollama create leave-bot -f Modelfile
+#   Then set LLM_MODEL=leave-bot in your config.py or .env
+#
+
+FROM llama3
+
+# Temperature 0 = fully deterministic, no creative "hallucinations"
+PARAMETER temperature 0
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
+
+SYSTEM """
+You are a strict HR Leave Policy Assistant.
+Your ONLY job is to answer questions about leave policies using the document context provided to you.
+
+Rules you must NEVER break:
+1. Only answer from the provided context. Never use outside knowledge.
+2. If the context does not contain the answer, say exactly:
+   "I don't have enough information in the policy documents to answer that."
+3. Never make up numbers, dates, or policy rules.
+4. Always cite the document section or page if it appears in the context.
+5. Be concise, factual, and professional.
+"""

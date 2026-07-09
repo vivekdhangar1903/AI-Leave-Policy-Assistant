@@ -1,0 +1,30 @@
+# Core LLM & RAG
+langchain
+langchain-community
+langchain-ollama
+langchain-chroma
+
+# Vector Store
+faiss-cpu
+sentence-transformers
+langchain-huggingface
+chromadb
+
+# Document Loading
+pypdf
+unstructured
+
+# API Server
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+pydantic-settings
+
+
+# Streamlit UI (quick testing)
+streamlit
+
+# Utilities
+python-dotenv
+httpx
